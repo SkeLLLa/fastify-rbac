@@ -1,3 +1,17 @@
+## [2.0.0](https://github.com/SkeLLLa/fastify-rbac/compare/v1.0.4...v2.0.0) (2026-12-23)
+
+### ⚠ BREAKING CHANGES
+
+* requires fastify 5.x and Node.js >=22.19.0; fast-rbac is updated to 3.x. The package ships ESM and CommonJS builds through an exports map, so require('fastify-rbac') returns the module object (use .fastifyRBAC or .default). The FastifyRequest.session type augmentation is removed.
+
+### 🧾 Other
+
+* drop local registry tarball urls from lockfile ([ea9b9db](https://github.com/SkeLLLa/fastify-rbac/commit/ea9b9db3fc329d24e2ad6a9d08afb8e91ddfcae9))
+
+### 🚀 Features
+
+* support fastify 5 and fast-rbac 3, modernize tooling ([5b25996](https://github.com/SkeLLLa/fastify-rbac/commit/5b259963e04e3c090c24b876160842b5e5eb8b4f))
+
 # Changelog
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.

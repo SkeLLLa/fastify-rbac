@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "fastify-rbac",
-  "version": "1.0.4",
+  "version": "2.0.0",
   "description": "RBAC plugin for Fastify",
   "keywords": [
     "access",
