@@ -1,89 +1,114 @@
 {
+  "$schema": "https://json.schemastore.org/package.json",
   "name": "fastify-rbac",
   "version": "1.0.4",
   "description": "RBAC plugin for Fastify",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "config": {
-    "releaseBranch": "master"
-  },
-  "directories": {
-    "doc": "docs",
-    "lib": "dist",
-    "test": "test"
-  },
-  "files": [
-    "dist/**/*.js",
-    "dist/**/*.ts"
+  "keywords": [
+    "access",
+    "acl",
+    "authorization",
+    "fastify",
+    "permission",
+    "privacy",
+    "rbac",
+    "role",
+    "security"
   ],
-  "husky": {
-    "hooks": {
-      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
-    }
+  "homepage": "https://github.com/SkeLLLa/fastify-rbac/blob/master/README.md",
+  "bugs": {
+    "url": "https://github.com/SkeLLLa/fastify-rbac/issues"
   },
-  "standard-version": {
-    "scripts": {
-      "prerelease": "npm run test",
-      "postbump": "echo Version: v$npm_package_version",
-      "postchangelog": "replace \"https://github.com/SkeLLLa/\" \"https://gitlab.com/m03geek/\" CHANGELOG.md",
-      "posttag": "git push --follow-tags origin $npm_package_config_releaseBranch"
-    }
-  },
-  "scripts": {
-    "lint": "eslint . && tslint -p ./ && tslint -p ./test",
-    "lint:fix": "eslint . --fix && tslint -p ./ --fix && tslint -p ./test --fix",
-    "test": "npm audit || true && npm run lint && npm run unit",
-    "unit": "jest",
-    "postunit": "codecov",
-    "build": "tsc",
-    "prerelease": "npm run typedoc",
-    "release": "git add -A && standard-version -A",
-    "typedoc": "rm -rf ./docs/* && typedoc --excludeExternals --name \"$npm_package_name\" --readme none --mode file --includeDeclarations --theme markdown --out ./docs"
-  },
+  "license": "MIT",
+  "author": "SkeLLLa",
   "repository": {
     "type": "git",
     "url": "https://github.com/SkeLLLa/fastify-rbac.git"
   },
-  "keywords": [
-    "fastify",
-    "rbac",
-    "acl",
-    "access",
-    "role",
-    "authorization",
-    "privacy",
-    "security",
-    "permission"
-  ],
-  "author": "m03geek",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://gitlab.com/m03geek/fastify-rbac/issues"
+  "directories": {
+    "lib": "src",
+    "doc": "docs",
+    "example": "example",
+    "test": "test"
   },
-  "homepage": "https://gitlab.com/m03geek/fastify-rbac#README",
+  "files": [
+    "dist",
+    "!dist/tsdoc-metadata.json"
+  ],
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "pnpm run build:lib && pnpm run build:docs",
+    "build:clean": "rm -rf dist temp",
+    "build:docs": "api-extractor run -l && api-documenter markdown -i ./temp -o ./docs/api && node scripts/normalize-docs.js docs/api etc",
+    "build:format": "oxfmt",
+    "build:lib": "tsdown",
+    "lint": "pnpm run lint:codestyle && pnpm run lint:packages",
+    "lint:codestyle": "oxlint && oxfmt --check",
+    "lint:packages": "pnpm audit --prod --audit-level=high",
+    "release": "semantic-release",
+    "test": "pnpm run lint && pnpm run test:unit",
+    "test:unit": "node --no-warnings --import tsx --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=lcov --test-reporter-destination=lcov.info --test 'test/**/*.spec.ts'",
+    "test:unit:local": "node --no-warnings --import tsx --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test 'test/**/*.spec.ts'"
+  },
   "dependencies": {
-    "fast-rbac": "^1.2.2",
-    "fastify-plugin": "^1.5.0"
+    "fast-rbac": "^3.0.0",
+    "fastify-plugin": "^6.0.1"
   },
   "devDependencies": {
-    "@commitlint/cli": "^8.2.0",
-    "@commitlint/config-conventional": "^8.2.0",
-    "@types/jest": "^24.0.18",
-    "@types/node": "^12.7.12",
-    "codecov": "^3.6.1",
-    "eslint": "^6.0.0",
-    "eslint-config-google": "^0.14.0",
-    "fastify": "^2.9.0",
-    "husky": "^3.0.0",
-    "jest": "^24.9.0",
-    "replace": "^1.1.1",
-    "standard-version": "^7.0.0",
-    "ts-jest": "^24.1.0",
-    "ts-node": "^8.4.1",
-    "tslint": "^5.20.0",
-    "tslint-eslint-rules": "^5.4.0",
-    "typedoc": "^0.15.0",
-    "typedoc-plugin-markdown": "^2.2.0",
-    "typescript": "^3.6.4"
-  }
+    "@microsoft/api-documenter": "^7.30.23",
+    "@microsoft/api-extractor": "^7.61.1",
+    "@semantic-release/changelog": "^8.0.0",
+    "@semantic-release/commit-analyzer": "^14.0.0",
+    "@semantic-release/exec": "^8.0.0",
+    "@semantic-release/git": "^12.0.0",
+    "@semantic-release/github": "^13.0.0",
+    "@semantic-release/npm": "^14.0.0",
+    "@semantic-release/release-notes-generator": "^15.0.1",
+    "@tsconfig/node-lts": "^26.0.1",
+    "@tsconfig/strictest": "^2.0.9",
+    "@types/node": "^26.6.12",
+    "conventional-changelog-conventionalcommits": "10.4.1",
+    "esbuild": "^0.28.2",
+    "fastify": "^5.12.10",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "semantic-release": "^26.0.2",
+    "tsdown": "^0.23.10",
+    "tsx": "^4.23.16",
+    "typescript": "7.1.2"
+  },
+  "peerDependencies": {
+    "fastify": "^5.0.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=22.19.0"
+    }
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "pnpm": ">=12"
+  },
+  "packageManager": "pnpm@12.30.1"
 }

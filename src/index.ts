@@ -1,43 +1,39 @@
-import {FastifyInstance, Plugin} from 'fastify';
-import * as http from 'http';
-import fastifyPlugin from 'fastify-plugin';
-import RBAC from 'fast-rbac';
+import { RBAC } from 'fast-rbac';
+import type { FastifyPluginAsync } from 'fastify';
+import fp from 'fastify-plugin';
 
 declare module 'fastify' {
-  interface FastifyInstance<
-    HttpServer = http.Server,
-    HttpRequest = http.IncomingMessage,
-    HttpResponse = http.ServerResponse
-  > {
+  interface FastifyInstance {
     /**
-     * RBAC interface
+     * RBAC instance created from the plugin options.
      */
     rbac: RBAC;
-  }
-
-  interface FastifyRequest<HttpRequest, Query, Params, Headers, Body> {
-    session?: {[key: string]: any};
   }
 }
 
 /**
- * Fastify RBAC plugin
+ * Plugin options: passed to the `fast-rbac` constructor as is.
+ * @public
  */
-const fastifyRBACPlugin: Plugin<
-  http.Server,
-  http.IncomingMessage,
-  http.ServerResponse,
-  RBAC.Options
-> = async function fastifyMetrics(
-  fastify: FastifyInstance,
-  options?: RBAC.Options
-) {
-  const rbac = new RBAC(options);
-  fastify.decorate('rbac', rbac);
-  return;
+export type FastifyRBACOptions = RBAC.Options;
+
+const plugin: FastifyPluginAsync<FastifyRBACOptions> = async (
+  fastify,
+  options,
+) => {
+  fastify.decorate('rbac', new RBAC(options));
 };
 
-export = fastifyPlugin(fastifyRBACPlugin, {
-  fastify: '>=1.0.0',
+/**
+ * Fastify plugin that decorates the instance with `rbac`, an RBAC instance
+ * built from the plugin options.
+ * @public
+ */
+export const fastifyRBAC: FastifyPluginAsync<FastifyRBACOptions> = fp(plugin, {
+  fastify: '5.x',
   name: 'fastify-rbac',
 });
+
+export { RBAC };
+
+export default fastifyRBAC;

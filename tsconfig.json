@@ -1,26 +1,16 @@
 {
+  "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    "baseUrl": ".",
     "declaration": true,
     "declarationMap": true,
-    "esModuleInterop": true,
-    "module": "commonjs",
-    "moduleResolution": "node",
-    "newLine": "LF",
-    "noErrorTruncation": true,
-    "noImplicitAny": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "lib": ["es2015", "es2018"],
-    "outDir": "dist",
-    "paths": {
-      "*": ["node_modules/*"]
-    },
-    "resolveJsonModule": true,
-    "sourceMap": true,
-    "strictNullChecks": true,
-    "target": "es2018"
+    "noEmit": true,
+    // src indexes role/resource maps without undefined checks; enable once src handles it.
+    "noUncheckedIndexedAccess": false
   },
-  "include": ["src/**/*"],
-  "exclude": ["dist/**/*", "coverage/**/*", "node_modules/**/*"]
+  "exclude": ["dist/**/*", "coverage/**/*", "node_modules/**/*"],
+  "extends": [
+    "@tsconfig/node-lts/tsconfig.json",
+    "@tsconfig/strictest/tsconfig.json"
+  ],
+  "include": ["src/**/*", "package.json", "test/**/*"]
 }
