@@ -1,0 +1,10 @@
+trustPolicy: no-downgrade
+minimumReleaseAge: 4320
+# Own package, released together with this plugin.
+minimumReleaseAgeExclude:
+  - fast-rbac
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true
+overrides:
+  semver@>=7.0.0 <7.8.6: ^7.8.6
